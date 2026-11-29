@@ -16,6 +16,12 @@ services:
       - zookeeper
     ports:
       - "9092:9092"
+    healthcheck:
+      test: ["CMD-SHELL", "kafka-topics --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
     environment:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
@@ -64,6 +70,36 @@ services:
       - grafana-storage:/var/lib/grafana
     restart: unless-stopped
 
+  producer-service:
+    build:
+      context: ../producer-service
+    container_name: producer-service
+    profiles: ["apps"]
+    depends_on:
+      kafka:
+        condition: service_healthy
+    environment:
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    ports:
+      - "8081:8081"
+    restart: unless-stopped
+
+  processing-engine:
+    build:
+      context: ../processing-engine
+    container_name: processing-engine
+    profiles: ["apps"]
+    depends_on:
+      kafka:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/log_analytics
+    ports:
+      - "8082:8082"
+    restart: unless-stopped
 volumes:
   postgres-data:
   grafana-storage:
