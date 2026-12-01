@@ -1,0 +1,21 @@
+CREATE TABLE pipeline_run_stats (
+    id              BIGSERIAL PRIMARY KEY,
+    run_id          TEXT NOT NULL UNIQUE,
+    commit_sha      TEXT NOT NULL,
+    started_at      TIMESTAMPTZ NOT NULL,
+    finished_at     TIMESTAMPTZ NOT NULL,
+    offered_rate    DOUBLE PRECISION NOT NULL,
+    requested_count BIGINT NOT NULL,
+    sent            BIGINT NOT NULL,
+    inserted        BIGINT NOT NULL,
+    gaps            BIGINT NOT NULL,
+    missing_tail    BIGINT NOT NULL,
+    p50_latency_ms  DOUBLE PRECISION,
+    p95_latency_ms  DOUBLE PRECISION,
+    p99_latency_ms  DOUBLE PRECISION,
+    drain_seconds   DOUBLE PRECISION,
+    peak_lag        BIGINT,
+    cpu_cores       INT,
+    ram_gb          INT,
+    notes           TEXT
+);
