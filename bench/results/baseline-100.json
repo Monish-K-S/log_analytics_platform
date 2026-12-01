@@ -1,0 +1,79 @@
+{
+  "run_id": "baseline-100",
+  "commit_sha": "4b8d94f-dirty",
+  "started_at": "2026-12-01T14:03:59Z",
+  "finished_at": "2026-12-01T14:04:30Z",
+  "offered_rate": 100.0,
+  "requested_count": 3000,
+  "sent": 3000,
+  "inserted": 3000,
+  "gaps": 0,
+  "missing_tail": 0,
+  "latency_ms": {
+    "p50": 7.35,
+    "p95": 21.37,
+    "p99": 26.49
+  },
+  "drain_seconds": 7.0,
+  "peak_lag": 5,
+  "load_elapsed_ms": 30963,
+  "machine": {
+    "cpu_cores": 10,
+    "ram_gb": 16
+  },
+  "notes": "",
+  "lag_samples": [
+    {
+      "ts": 1796133839,
+      "lag": 4
+    },
+    {
+      "ts": 1796133842,
+      "lag": 0
+    },
+    {
+      "ts": 1796133845,
+      "lag": 0
+    },
+    {
+      "ts": 1796133848,
+      "lag": 0
+    },
+    {
+      "ts": 1796133851,
+      "lag": 5
+    },
+    {
+      "ts": 1796133854,
+      "lag": 0
+    },
+    {
+      "ts": 1796133857,
+      "lag": 5
+    },
+    {
+      "ts": 1796133860,
+      "lag": 0
+    },
+    {
+      "ts": 1796133862,
+      "lag": 0
+    },
+    {
+      "ts": 1796133865,
+      "lag": 0
+    },
+    {
+      "ts": 1796133868,
+      "lag": 0
+    },
+    {
+      "ts": 1796133871,
+      "lag": 0
+    },
+    {
+      "ts": 1796133874,
+      "lag": 0
+    }
+  ]
+}
