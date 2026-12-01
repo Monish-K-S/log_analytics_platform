@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 
 
 import java.io.IOException;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
@@ -36,7 +36,7 @@ class LogAnalyticsServiceTest{
         logEvent.setService("payment-service");
         logEvent.setMessage("Payment processed");
         logEvent.setHost("localhost");
-        logEvent.setTimestamp(LocalDateTime.now());
+        logEvent.setTimestamp(Instant.now());
         logAnalyticsService.processLog(logEvent);
 
         assertEquals(1, logAnalyticsService.getLevelCounts().get("INFO"));
@@ -51,7 +51,7 @@ class LogAnalyticsServiceTest{
             logEvent.setService("payment-service");
             logEvent.setMessage("Payment processed");
             logEvent.setHost("localhost");
-            logEvent.setTimestamp(LocalDateTime.now());
+            logEvent.setTimestamp(Instant.now());
             logAnalyticsService.processLog(logEvent);
 
         }

@@ -5,7 +5,8 @@ import com.monish.processing.entity.LogEntity;
 import com.monish.processing.repository.LogRepository;
 import com.monish.processing.service.LuceneIndexService;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -48,7 +49,7 @@ public class LogController {
 
     @GetMapping("/logs/since/{minutes}")
     public List<LogEntity> getLogsByTimestampAfter(@PathVariable int minutes) {
-        LocalDateTime cutoff = LocalDateTime.now().minusMinutes(minutes);
+        Instant cutoff = Instant.now().minus(minutes, ChronoUnit.MINUTES);
         return logRepository.findByTimestampAfter(cutoff);
     }
 
