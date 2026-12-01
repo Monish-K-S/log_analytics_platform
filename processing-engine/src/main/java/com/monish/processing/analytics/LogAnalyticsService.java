@@ -51,7 +51,11 @@ public class LogAnalyticsService {
         );
 
         LogEntity logEntity = new LogEntity();
+        logEntity.setEventId(logEvent.getEventId());
+        logEntity.setRunId(logEvent.getRunId());
+        logEntity.setSeq(logEvent.getSeq());
         logEntity.setTimestamp(logEvent.getTimestamp());
+        logEntity.setIngestedAt(logEvent.getIngestedAt());
         logEntity.setHost(logEvent.getHost());
         logEntity.setLevel(logEvent.getLevel());
         logEntity.setService(logEvent.getService());

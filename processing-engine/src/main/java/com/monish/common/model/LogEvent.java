@@ -1,15 +1,17 @@
 package com.monish.common.model;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
-import java.time.LocalDateTime;
+import java.time.Instant;
+import java.util.UUID;
 import lombok.Data;
 
 @Data
 public class LogEvent {
 
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
-    private LocalDateTime timestamp;
-
+    private UUID eventId;
+    private String runId;
+    private long seq;
+    private Instant timestamp;
+    private Instant ingestedAt;
     private String service;
     private String level;
     private String message;

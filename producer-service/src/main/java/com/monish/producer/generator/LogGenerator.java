@@ -2,8 +2,12 @@ package com.monish.producer.generator;
 
 import com.monish.common.model.LogEvent;
 import com.monish.producer.service.KafkaProducerService;
-import java.time.LocalDateTime;
+
+import java.time.Instant;
 import java.util.Random;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicLong;
+
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -11,6 +15,8 @@ import org.springframework.stereotype.Component;
 public class LogGenerator {
 
     private final KafkaProducerService kafkaProducerService;
+    private final AtomicLong seq = new AtomicLong();
+    private final String runId = "demo-" + Instant.now().getEpochSecond();
 
     public LogGenerator(KafkaProducerService kafkaProducerService) {
         this.kafkaProducerService = kafkaProducerService;
@@ -47,9 +53,13 @@ public class LogGenerator {
         int random_number_4 = random.nextInt(hosts.length);
 
         LogEvent logEvent = new LogEvent();
-        LocalDateTime now = LocalDateTime.now();
-        logEvent.setService(services[random_number_1]);
+        Instant now = Instant.now();
+        logEvent.setEventId(UUID.randomUUID());
+        logEvent.setRunId(runId);
+        logEvent.setSeq(seq.incrementAndGet());
         logEvent.setTimestamp(now);
+        logEvent.setIngestedAt(now);
+        logEvent.setService(services[random_number_1]);
         logEvent.setLevel(levels[random_number_2]);
         logEvent.setMessage(messages[random_number_3]);
         logEvent.setHost(hosts[random_number_4]);
