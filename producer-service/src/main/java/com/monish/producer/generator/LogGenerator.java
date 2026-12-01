@@ -1,6 +1,7 @@
 package com.monish.producer.generator;
 
 import com.monish.common.model.LogEvent;
+import com.monish.producer.load.LoadRunner;
 import com.monish.producer.service.KafkaProducerService;
 
 import java.time.Instant;
@@ -15,15 +16,21 @@ import org.springframework.stereotype.Component;
 public class LogGenerator {
 
     private final KafkaProducerService kafkaProducerService;
+    private final LoadRunner loadRunner;
     private final AtomicLong seq = new AtomicLong();
     private final String runId = "demo-" + Instant.now().getEpochSecond();
 
-    public LogGenerator(KafkaProducerService kafkaProducerService) {
+    public LogGenerator(KafkaProducerService kafkaProducerService, LoadRunner loadRunner) {
         this.kafkaProducerService = kafkaProducerService;
+        this.loadRunner = loadRunner;
     }
 
     @Scheduled(fixedRate = 2000)
     public void generateLogs() {
+        if (loadRunner.isBenchMode()) {
+            return;
+        }
+
         final String[] services = {
             "auth-service",
             "payment-service",
